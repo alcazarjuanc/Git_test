@@ -1,0 +1,609 @@
+Alcazar@Alcazaria MINGW64 ~
+$ cd Desktop/
+
+Alcazar@Alcazaria MINGW64 ~/Desktop
+$ git clone https://github.com/alcazarjuanc/Git_test.git
+Cloning into 'Git_test'...
+warning: You appear to have cloned an empty repository.
+
+Alcazar@Alcazaria MINGW64 ~/Desktop
+$ cd Git_test/
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ nano git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        git-nuestro.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git add git-nuestro.md
+warning: in the working copy of 'git-nuestro.md', LF will be replaced by CRLF the next time Git touches it
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   git-nuestro.md
+
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git commit -m "Agrego primer archivo segun test (git-nuestro.md)"
+[main (root-commit) ab1b05d] Agrego primer archivo segun test (git-nuestro.md)
+ 1 file changed, 12 insertions(+)
+ create mode 100644 git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch
+* main
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch
+* main
+  styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout styled
+Switched to branch 'styled'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git branch
+  main
+* styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ nano git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git status
+On branch styled
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git-nuestro.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git add git-nuestro.md
+warning: in the working copy of 'git-nuestro.md', LF will be replaced by CRLF the next time Git touches it
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git status
+On branch styled
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   git-nuestro.md
+
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git commit -m "Modifico archivo git-nuestro.md desde styled branch"
+[styled 652ce86] Modifico archivo git-nuestro.md desde styled branch
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git status
+On branch styled
+nothing to commit, working tree clean
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git checkout main
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git-nuestro.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git add git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   git-nuestro.md
+
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git restore --staged git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git-nuestro.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git restore git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout styled
+Switched to branch 'styled'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git status
+On branch styled
+nothing to commit, working tree clean
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git reset --hard HEAD~1
+HEAD is now at ab1b05d Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git status
+On branch styled
+nothing to commit, working tree clean
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git reflog
+ab1b05d (HEAD -> styled, main) HEAD@{0}: reset: moving to HEAD~1
+652ce86 HEAD@{1}: checkout: moving from main to styled
+ab1b05d (HEAD -> styled, main) HEAD@{2}: checkout: moving from styled to main
+652ce86 HEAD@{3}: commit: Modifico archivo git-nuestro.md desde styled branch
+ab1b05d (HEAD -> styled, main) HEAD@{4}: checkout: moving from main to styled
+ab1b05d (HEAD -> styled, main) HEAD@{5}: commit (initial): Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git reset --hard 652ce86
+HEAD is now at 652ce86 Modifico archivo git-nuestro.md desde styled branch
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git merge main
+Already up to date.
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git branch
+  main
+* styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git checkout main
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git remote
+origin
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch htmlify
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout htmlify
+Switched to branch 'htmlify'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ nano git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ git status
+On branch htmlify
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git-nuestro.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ git add git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ git status
+On branch htmlify
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   git-nuestro.md
+
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ git commit -m "Modifico archivo git-nuestro.md, desde htmlify branch"
+[htmlify 7ece454] Modifico archivo git-nuestro.md, desde htmlify branch
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (htmlify)
+$ git checkout styled
+Switched to branch 'styled'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git merge htmlify
+Auto-merging git-nuestro.md
+CONFLICT (content): Merge conflict in git-nuestro.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled|MERGING)
+$ nano git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled|MERGING)
+$ git merge htmlify
+error: Merging is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled|MERGING)
+$ git add git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled|MERGING)
+$ git commit -m "Para resolver conflicto me quedo solo con el contenido de styled branch"
+[styled ef0010c] Para resolver conflicto me quedo solo con el contenido de styled branch
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git branch
+  htmlify
+  main
+* styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (styled)
+$ git checkout main
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git merge styled
+Updating ab1b05d..ef0010c
+Fast-forward
+ git-nuestro.md | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch title
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout title
+Switched to branch 'title'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ nano git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ git add git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ git commit -m "Agrego una oracion a mi gusto"
+[title 80d628d] Agrego una oracion a mi gusto
+ 1 file changed, 1 insertion(+)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ git status
+On branch title
+nothing to commit, working tree clean
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ git checkout main
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git .config
+git: '.config' is not a git command. See 'git --help'.
+
+The most similar command is
+        config
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git config
+error: no action specified
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git graph
+git: 'graph' is not a git command. See 'git --help'.
+
+The most similar commands are
+        branch
+        grep
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git config --global alias.graph "log --graph --oneline --decorate --all"
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git graph
+* 80d628d (title) Agrego una oracion a mi gusto
+*   ef0010c (HEAD -> main, styled) Para resolver conflicto me quedo solo con el contenido de styled branch
+|\
+| * 7ece454 (htmlify) Modifico archivo git-nuestro.md, desde htmlify branch
+* | 652ce86 Modifico archivo git-nuestro.md desde styled branch
+|/
+* ab1b05d Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git merge --no-ff title
+hint: Waiting for your editor to close the file... unix2dos: converting file C:/Users/Alcazar/Desktop/Git_test/.git/MERGE_MSG to DOS format...
+dos2unix: converting file C:/Users/Alcazar/Desktop/Git_test/.git/MERGE_MSG to Unix format...
+Merge made by the 'ort' strategy.
+ git-nuestro.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git reset HEAD~1
+Unstaged changes after reset:
+M       git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git status
+On branch main
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   git-nuestro.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git restore git-nuestro.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch
+  htmlify
+* main
+  styled
+  title
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch -d title
+error: the branch 'title' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D title'
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch -D title
+Deleted branch title (was 80d628d).
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ gith branch
+bash: gith: command not found
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch
+  htmlify
+* main
+  styled
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git reflog
+ef0010c (HEAD -> main, styled) HEAD@{0}: reset: moving to HEAD~1
+68d7518 HEAD@{1}: merge title: Merge made by the 'ort' strategy.
+ef0010c (HEAD -> main, styled) HEAD@{2}: checkout: moving from title to main
+80d628d HEAD@{3}: commit: Agrego una oracion a mi gusto
+ef0010c (HEAD -> main, styled) HEAD@{4}: checkout: moving from main to title
+ef0010c (HEAD -> main, styled) HEAD@{5}: merge styled: Fast-forward
+ab1b05d HEAD@{6}: checkout: moving from styled to main
+ef0010c (HEAD -> main, styled) HEAD@{7}: commit (merge): Para resolver conflicto me quedo solo con el contenido de styled branch
+652ce86 HEAD@{8}: checkout: moving from htmlify to styled
+7ece454 (htmlify) HEAD@{9}: commit: Modifico archivo git-nuestro.md, desde htmlify branch
+ab1b05d HEAD@{10}: checkout: moving from main to htmlify
+ab1b05d HEAD@{11}: checkout: moving from styled to main
+652ce86 HEAD@{12}: reset: moving to 652ce86
+ab1b05d HEAD@{13}: reset: moving to HEAD~1
+652ce86 HEAD@{14}: checkout: moving from main to styled
+ab1b05d HEAD@{15}: checkout: moving from styled to main
+652ce86 HEAD@{16}: commit: Modifico archivo git-nuestro.md desde styled branch
+ab1b05d HEAD@{17}: checkout: moving from main to styled
+ab1b05d HEAD@{18}: commit (initial): Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout 80d628d
+Note: switching to '80d628d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 80d628d Agrego una oracion a mi gusto
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test ((80d628d...))
+$ git checkout -b title
+Switched to a new branch 'title'
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (title)
+$ git checkout main
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git merge --no-ff title
+hint: Waiting for your editor to close the file... unix2dos: converting file C:/Users/Alcazar/Desktop/Git_test/.git/MERGE_MSG to DOS format...
+dos2unix: converting file C:/Users/Alcazar/Desktop/Git_test/.git/MERGE_MSG to Unix format...
+Merge made by the 'ort' strategy.
+ git-nuestro.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch -vv
+  htmlify 7ece454 Modifico archivo git-nuestro.md, desde htmlify branch
+* main    4e180ee [origin/main: gone] REHAGO ESTE MERGE: Merge branch 'title'
+  styled  ef0010c Para resolver conflicto me quedo solo con el contenido de styled branch
+  title   80d628d Agrego una oracion a mi gusto
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch -d htmlify styled title
+Deleted branch htmlify (was 7ece454).
+Deleted branch styled (was ef0010c).
+Deleted branch title (was 80d628d).
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git reflog
+4e180ee (HEAD -> main) HEAD@{0}: merge title: Merge made by the 'ort' strategy.
+ef0010c HEAD@{1}: checkout: moving from title to main
+80d628d HEAD@{2}: checkout: moving from 80d628dc41f877bbc72ec41460a0bcb1624b2adb to title
+80d628d HEAD@{3}: checkout: moving from main to 80d628d
+ef0010c HEAD@{4}: reset: moving to HEAD~1
+68d7518 HEAD@{5}: merge title: Merge made by the 'ort' strategy.
+ef0010c HEAD@{6}: checkout: moving from title to main
+80d628d HEAD@{7}: commit: Agrego una oracion a mi gusto
+ef0010c HEAD@{8}: checkout: moving from main to title
+ef0010c HEAD@{9}: merge styled: Fast-forward
+ab1b05d HEAD@{10}: checkout: moving from styled to main
+ef0010c HEAD@{11}: commit (merge): Para resolver conflicto me quedo solo con el contenido de styled branch
+652ce86 HEAD@{12}: checkout: moving from htmlify to styled
+7ece454 HEAD@{13}: commit: Modifico archivo git-nuestro.md, desde htmlify branch
+ab1b05d HEAD@{14}: checkout: moving from main to htmlify
+ab1b05d HEAD@{15}: checkout: moving from styled to main
+652ce86 HEAD@{16}: reset: moving to 652ce86
+ab1b05d HEAD@{17}: reset: moving to HEAD~1
+652ce86 HEAD@{18}: checkout: moving from main to styled
+ab1b05d HEAD@{19}: checkout: moving from styled to main
+652ce86 HEAD@{20}: commit: Modifico archivo git-nuestro.md desde styled branch
+ab1b05d HEAD@{21}: checkout: moving from main to styled
+ab1b05d HEAD@{22}: commit (initial): Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout ab1b05d
+Note: switching to 'ab1b05d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at ab1b05d Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test ((ab1b05d...))
+$ git checkout main
+Previous HEAD position was ab1b05d Agrego primer archivo segun test (git-nuestro.md)
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git log -oneline
+fatal: unrecognized argument: -oneline
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git log --oneline
+4e180ee (HEAD -> main) REHAGO ESTE MERGE: Merge branch 'title'
+80d628d Agrego una oracion a mi gusto
+ef0010c Para resolver conflicto me quedo solo con el contenido de styled branch
+7ece454 Modifico archivo git-nuestro.md, desde htmlify branch
+652ce86 Modifico archivo git-nuestro.md desde styled branch
+ab1b05d Agrego primer archivo segun test (git-nuestro.md)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git tag inicial ab1b05d
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git tag styled 652ce86
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git tag htmlify 7ece454
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git tag title 80d628d
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git tag
+htmlify
+inicial
+styled
+title
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git branch
+* main
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ git checkout htmlify
+Note: switching to 'htmlify'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 7ece454 Modifico archivo git-nuestro.md, desde htmlify branch
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test ((htmlify))
+$ git checkout main
+Previous HEAD position was 7ece454 Modifico archivo git-nuestro.md, desde htmlify branch
+Switched to branch 'main'
+Your branch is based on 'origin/main', but the upstream is gone.
+  (use "git branch --unset-upstream" to fixup)
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$ nano git-test.md
+
+Alcazar@Alcazaria MINGW64 ~/Desktop/Git_test (main)
+$
